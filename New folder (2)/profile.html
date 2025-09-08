@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .menu-toggle { position: fixed; top: 15px; left: 15px; font-size: 26px; background: #3399cc; color: #fff; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; z-index: 999; }
+    .sidebar { width: 250px; background: #333; color: #fff; position: fixed; top: 0; left: -250px; height: 100%; overflow-y: auto; transition: 0.3s ease; padding-top: 20px; z-index: 998; }
+    .sidebar.open { left: 0; }
+    .sidebar-header { text-align: center; margin-bottom: 20px; }
+    .sidebar-links { list-style: none; padding: 0; }
+    .sidebar-links li { padding: 10px 20px; }
+    .sidebar-links a { color: #fff; text-decoration: none; display: block; }
+    .sidebar-links a.active, .sidebar-links a:hover { background: #444; }
+    .container { padding-left: 270px; padding-top: 50px; }
+    .main-content { max-width: 800px; margin: 0 auto; }
+    .form-card, .booking-card { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    .form-card h2, .booking-card h2, .booking-card h3 { margin-bottom: 20px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 500; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .save-btn, .cancel-btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; text-align: center; }
+    .save-btn { background: #3399cc; color: #fff; }
+    .cancel-btn { background: #ccc; color: #333; }
+    .hidden { display: none; }
+    .booking-no-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .booking-no { font-weight: bold; }
+    .status { padding: 5px 10px; border-radius: 4px; color: #fff; }
+    .status.confirmed { background: green; }
+    .car-info { display: flex; gap: 20px; margin-bottom: 20px; }
+    .car-info img { max-width: 150px; border-radius: 6px; }
+    .invoice-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #eee; }
+    .grand-total { text-align: right; font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+
+<body>
+
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Menu</h2>
+  </div>
+  <ul class="sidebar-links">
+    <li><a href="#" id="profileLink" class="active">Profile Settings</a></li>
+    <li><a href="#" id="passwordLink">Update Password</a></li>
+    <li><a href="#" id="bookingLink">My Bookings</a></li>
+    <li><a href="/logout">Sign Out</a></li>
+  </ul>
+</div>
+
+<div class="container">
+
+  <!-- Profile Settings -->
+  <div class="main-content form-card" id="profileSection">
+    <h2>Profile Settings</h2>
+    <form action="/update-profile" method="POST">
+      <div class="form-group"><label>Full Name</label><input type="text" name="fullName" value="Amit"></div>
+      <div class="form-group"><label>Email</label><input type="email" name="email" value="amit@example.com"></div>
+      <div class="form-group"><label>Phone</label><input type="tel" name="phone" value="9876543210"></div>
+      <div class="form-group"><label>Date of Birth</label><input type="date" name="dob" value="2000-01-01"></div>
+      <div class="form-group"><label>Address</label><textarea name="address">123 Main Street</textarea></div>
+      <div class="actions">
+        <button type="submit" class="save-btn">Save</button>
+        <a href="/dashboard" class="cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Update Password -->
+  <div class="main-content form-card hidden" id="passwordSection">
+    <h2>Update Password</h2>
+    <form action="/update-password" method="POST">
+      <div class="form-group"><label>Current Password</label><input type="password" name="currentPassword" required></div>
+      <div class="form-group"><label>New Password</label><input type="password" name="newPassword" required></div>
+      <div class="form-group"><label>Confirm New Password</label><input type="password" name="confirmPassword" required></div>
+      <div class="actions">
+        <button type="submit" class="save-btn">Change Password</button>
+        <a href="/dashboard" class="cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- My Bookings -->
+  <div class="main-content booking-card hidden" id="bookingSection">
+    <h2>My Bookings</h2>
+    <div class="booking-no-status">
+      <p class="booking-no">Booking No #443108139</p>
+      <span class="status confirmed">Confirmed</span>
+    </div>
+    <div class="car-info">
+      <img src="/images/bmw-5series.png" alt="Car">
+      <div>
+        <h4>BMW 5 Series</h4>
+        <p><strong>From:</strong> 2024-06-08</p>
+        <p><strong>To:</strong> 2024-06-10</p>
+        <p><strong>Message:</strong> I want booking</p>
+      </div>
+    </div>
+    <h3>Invoice</h3>
+    <div class="invoice-item"><span>Car Name</span><span>BMW 5 Series</span></div>
+    <div class="invoice-item"><span>From Date</span><span>2024-06-08</span></div>
+    <div class="invoice-item"><span>To Date</span><span>2024-06-10</span></div>
+    <div class="invoice-item"><span>Total Days</span><span>2</span></div>
+    <div class="invoice-item"><span>Rent / Day</span><span>₹1000</span></div>
+    <p class="grand-total">Grand Total: ₹2000</p>
+  </div>
+
+</div>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+  const profileLink = document.getElementById('profileLink');
+  const passwordLink = document.getElementById('passwordLink');
+  const bookingLink = document.getElementById('bookingLink');
+  const profileSection = document.getElementById('profileSection');
+  const passwordSection = document.getElementById('passwordSection');
+  const bookingSection = document.getElementById('bookingSection');
+
+  menuToggle.addEventListener('click', () => { sidebar.classList.toggle('open'); });
+
+  profileLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    profileSection.classList.remove('hidden');
+    passwordSection.classList.add('hidden');
+    bookingSection.classList.add('hidden');
+    profileLink.classList.add('active');
+    passwordLink.classList.remove('active');
+    bookingLink.classList.remove('active');
+  });
+
+  passwordLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    profileSection.classList.add('hidden');
+    passwordSection.classList.remove('hidden');
+    bookingSection.classList.add('hidden');
+    profileLink.classList.remove('active');
+    passwordLink.classList.add('active');
+    bookingLink.classList.remove('active');
+  });
+
+  bookingLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    profileSection.classList.add('hidden');
+    passwordSection.classList.add('hidden');
+    bookingSection.classList.remove('hidden');
+    profileLink.classList.remove('active');
+    passwordLink.classList.remove('active');
+    bookingLink.classList.add('active');
+  });
+</script>
+
+</body>
+</html>

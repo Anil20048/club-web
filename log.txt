@@ -1,0 +1,9 @@
+Array
+(
+    [payment_id] => pay_R1znQ8awevvNpp
+    [name] => gulab
+    [phone] => 9569511612
+    [email] => yadav962140@gmail.com
+    [plan] => Luxury
+    [amount] => 12000
+)
